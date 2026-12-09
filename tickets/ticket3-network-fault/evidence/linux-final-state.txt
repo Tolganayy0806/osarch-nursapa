@@ -1,0 +1,44 @@
+== ip addr ==
+2: ens33: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 00:0c:29:96:62:e2 brd ff:ff:ff:ff:ff:ff
+    altname enp2s1
+    altname enx000c299662e2
+    inet 192.168.134.129/24 metric 100 brd 192.168.134.255 scope global dynamic ens33
+       valid_lft 1486sec preferred_lft 1486sec
+    inet6 fe80::20c:29ff:fe96:62e2/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+
+== ip route ==
+default via 192.168.134.2 dev ens33 proto dhcp src 192.168.134.129 metric 100 
+192.168.134.0/24 dev ens33 proto kernel scope link src 192.168.134.129 metric 100 
+192.168.134.2 dev ens33 proto dhcp scope link src 192.168.134.129 metric 100 
+
+== ping 8.8.8.8 ==
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=123 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=104 ms
+
+--- 8.8.8.8 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 103.851/113.592/123.334/9.741 ms
+
+== ping google.com ==
+PING google.com (142.251.13.102) 56(84) bytes of data.
+64 bytes from wt-in-f102.1e100.net (142.251.13.102): icmp_seq=1 ttl=128 time=104 ms
+64 bytes from wt-in-f102.1e100.net (142.251.13.102): icmp_seq=2 ttl=128 time=105 ms
+
+--- google.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1000ms
+rtt min/avg/max/mdev = 104.225/104.841/105.458/0.616 ms
+
+== netplan config ==
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp6: true
+      match:
+        macaddress: 00:0c:29:96:62:e2
+      set-name: ens33
+  version: 2

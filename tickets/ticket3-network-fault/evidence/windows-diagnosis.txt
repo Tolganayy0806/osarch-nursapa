@@ -1,0 +1,39 @@
+PROVES: the real CMD session on the Windows guest from complaint to fix: names fail, IP works, wrong DNS found, fixed with source=dhcp, names work again. Copied as text from the console, 2026-12-09.
+
+C:\Windows\System32>ping -n 2 google.com
+Ping request could not find host google.com. Please check the name and try again.
+
+C:\Windows\System32>ping -n 2 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=123ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=103ms TTL=128
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 103ms, Maximum = 123ms, Average = 113ms
+
+C:\Windows\System32>ipconfig /all | findstr /i "DNS Servers"
+   Primary Dns Suffix  . . . . . . . :
+   Connection-specific DNS Suffix  . : localdomain
+   DNS Servers . . . . . . . . . . . : 192.0.2.1
+
+C:\Windows\System32>netsh interface ip set dns name="Ethernet0" source=dhcp
+
+
+C:\Windows\System32>ipconfig /all | findstr /i "DNS Servers"
+   Primary Dns Suffix  . . . . . . . :
+   Connection-specific DNS Suffix  . : localdomain
+   DNS Servers . . . . . . . . . . . : 192.168.134.2
+
+C:\Windows\System32>ping -n 2 google.com
+
+Pinging google.com [142.251.13.139] with 32 bytes of data:
+Reply from 142.251.13.139: bytes=32 time=110ms TTL=128
+Reply from 142.251.13.139: bytes=32 time=102ms TTL=128
+
+Ping statistics for 142.251.13.139:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 102ms, Maximum = 110ms, Average = 106ms
