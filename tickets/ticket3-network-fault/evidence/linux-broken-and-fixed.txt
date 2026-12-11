@@ -1,0 +1,70 @@
+=== 1. BEFORE: working state ===
+default via 192.168.134.2 dev ens33 proto dhcp src 192.168.134.129 metric 100 
+192.168.134.0/24 dev ens33 proto kernel scope link src 192.168.134.129 metric 100 
+192.168.134.2 dev ens33 proto dhcp scope link src 192.168.134.129 metric 100 
+PING google.com (142.251.13.102) 56(84) bytes of data.
+64 bytes from wt-in-f102.1e100.net (142.251.13.102): icmp_seq=1 ttl=128 time=101 ms
+64 bytes from wt-in-f102.1e100.net (142.251.13.102): icmp_seq=2 ttl=128 time=103 ms
+
+--- google.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 101.066/102.032/102.999/0.966 ms
+
+=== 2. BREAK: use-routes false for dhcp4 and dhcp6 ===
+
+=== 3. SYMPTOM: ping by name fails ===
+ping: connect: Network is unreachable
+
+=== 4. ip route: no default line ===
+192.168.134.0/24 dev ens33 proto kernel scope link src 192.168.134.129 metric 100 
+192.168.134.2 dev ens33 proto dhcp scope link src 192.168.134.129 metric 100 
+
+=== 5. gateway answers (so only the default route is missing) ===
+PING 192.168.134.2 (192.168.134.2) 56(84) bytes of data.
+64 bytes from 192.168.134.2: icmp_seq=1 ttl=128 time=0.464 ms
+64 bytes from 192.168.134.2: icmp_seq=2 ttl=128 time=0.326 ms
+
+--- 192.168.134.2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1052ms
+rtt min/avg/max/mdev = 0.326/0.395/0.464/0.069 ms
+
+=== 6. CAUSE: netplan file ===
+network:
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp6: true
+      dhcp4-overrides:
+        use-routes: false
+      dhcp6-overrides:
+        use-routes: false
+      match:
+        macaddress: 00:0c:29:96:62:e2
+      set-name: ens33
+  version: 2
+
+=== 7. FIX: restore backup, netplan apply ===
+
+=== 8. AFTER: default route is back (proto dhcp) ===
+default via 192.168.134.2 dev ens33 proto dhcp src 192.168.134.129 metric 100 
+192.168.134.0/24 dev ens33 proto kernel scope link src 192.168.134.129 metric 100 
+192.168.134.2 dev ens33 proto dhcp scope link src 192.168.134.129 metric 100 
+PING google.com (142.251.13.102) 56(84) bytes of data.
+64 bytes from wt-in-f102.1e100.net (142.251.13.102): icmp_seq=1 ttl=128 time=101 ms
+64 bytes from wt-in-f102.1e100.net (142.251.13.102): icmp_seq=2 ttl=128 time=103 ms
+
+--- google.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 100.555/101.870/103.186/1.315 ms
+
+=== 9. restored netplan file ===
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp6: true
+      match:
+        macaddress: 00:0c:29:96:62:e2
+      set-name: ens33
+  version: 2
