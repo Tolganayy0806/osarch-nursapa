@@ -28,7 +28,7 @@ today, we have reporting.
 
 **What I assumed instead of an answer:** the fault is in the network configuration of each machine and was introduced by something done since Friday, not by the provider; and the fix must survive a restart, because "fix today" for a reporting deadline is no use if it disappears when the machine is switched off.
 
-**Important disclosure about the test machines.** The brief says two faulty VMs are provided, but I did not find them in Canvas or in the files I was given. I did not have them, so I used my own two VMs, `lab01-ubuntu` and `lab02-win11`, and **injected the faults myself** after recording their working state. This means the diagnosis path is shorter and less lost than it would have been with unknown faults, and I did not find the faults "blind". I kept the real mistakes made during setup in the transcripts so the record is honest about that.
+**Important disclosure about the test machines.** The brief says two faulty VMs are provided, but I did not find them in Canvas or in the files I was given. I did not have them, so I used my own two VMs, `lab01-ubuntu` and `lab02-win11`, and **injected the faults myself** after recording their working state. The instructor later answered another student in the course chat: "Each ticket is just a scenario. You are given the situation, and you need to fix it." This matches what I did: I recreated the situation and fixed it. It also means my diagnosis path is shorter and less lost than it would have been with unknown faults, and I did not find the faults "blind". I kept the real mistakes made during setup in the transcripts so the record is honest about that.
 
 ## 3. What I did
 
@@ -75,9 +75,11 @@ See [evidence/README.md](evidence/README.md) for one line per file. In short:
 - [evidence/linux-final-state.txt](evidence/linux-final-state.txt): text, fixed Linux guest.
 - [evidence/windows-diagnosis.txt](evidence/windows-diagnosis.txt): text, the Windows session from complaint to fix.
 - `evidence/linux-0*.png`: screenshots of the broken Linux states and of the fix surviving a reboot.
+- [evidence/windows-second-person.txt](evidence/windows-second-person.txt): a classmate repeated the Windows fix independently on his own computer (2026-12-11). Same fault, same symptom (IP works, names fail), same fix (`source=dhcp`). This is the check by a second person that I lacked before. His first attempts had mistakes (wrong adapter, name without quotes); I kept them in the file.
 
 ## 5. What I would do differently
 
 - I recorded the broken Linux states as screenshots because I only decided to collect text later. Next time I would record the whole terminal session as text from the start (for example `script` on Linux, `Start-Transcript` in PowerShell), so every command and its output is saved without retyping.
 - I injected both faults myself, so I knew what I was looking for. With a partner breaking the machines without telling me, the diagnosis would be a genuine search and the dead ends would be real.
+- The Windows fix has now been repeated by a second person on his own computer; the Linux fix has not. I would ask for the same on Linux.
 - I tested the reboot on Linux but not on Windows. On Windows I would restart and run `ipconfig /all` again, rather than relying on `source=dhcp` being persistent.
