@@ -1,0 +1,73 @@
+Ticket 3 - independent repeat of the Windows fix by a second person
+Date: 2026-12-11
+Who: a groupmate Marzhan, on his own Windows computer (not my VM), PowerShell 7.7.1, administrator.
+Adapter: "Беспроводная сеть" (Wi-Fi). My VM used Ethernet0; the name differs, the steps are the same.
+Text below is the real session, copied as it was. Notes in [brackets] are mine.
+
+--- Break DNS (same fault as in my ticket: a DNS server that does not exist) ---
+PS C:\Windows\System32> netsh interface ip set dns name="Беспроводная сеть" static 192.0.2.1
+
+Заданный DNS-сервер работает некорректно или не существует.
+   [= "The configured DNS server is incorrect or does not exist". Expected, the setting is applied.]
+
+PS C:\Windows\System32> netsh interface show interface
+
+Состояние адм. Состояние Тип Имя интерфейса
+---------------------------------------------------------------------
+Разрешен Подключен Выделенный Radmin VPN
+Разрешен Подключен Выделенный VMware Network Adapter VMnet1
+Разрешен Подключен Выделенный VMware Network Adapter VMnet8
+Разрешен Подключен Выделенный Беспроводная сеть
+
+PS C:\Windows\System32> netsh interface ip set dns name=Беспровадная сеть static 192.0.2.1
+Синтаксическая ошибка в имени файла, имени папки или метке тома.
+   [A mistake: the command was retyped by hand without quotes and with a typo in the name.
+    It failed and changed nothing. The DNS setting from the first command stayed.]
+
+--- Diagnose: IP works, names fail ---
+PS C:\Windows\System32> ipconfig /flushdns
+
+Настройка протокола IP для Windows
+
+Кэш сопоставителя DNS успешно очищен.
+PS C:\Windows\System32> ping 8.8.8.8
+
+Обмен пакетами с 8.8.8.8 по с 32 байтами данных:
+Ответ от 8.8.8.8: число байт=32 время=326мс TTL=116
+Ответ от 8.8.8.8: число байт=32 время=268мс TTL=116
+Ответ от 8.8.8.8: число байт=32 время=181мс TTL=116
+Ответ от 8.8.8.8: число байт=32 время=189мс TTL=116
+
+Статистика Ping для 8.8.8.8:
+Пакетов: отправлено = 4, получено = 4, потеряно = 0
+(0% потерь)
+Приблизительное время приема-передачи в мс:
+Минимальное = 181мсек, Максимальное = 326 мсек, Среднее = 241 мсек
+PS C:\Windows\System32> ping google.com
+При проверке связи не удалось обнаружить узел google.com.
+Проверьте имя узла и повторите попытку.
+   [Names fail while the IP address works: the same symptom as on my VM.]
+
+--- Fix: return DNS to DHCP ---
+PS C:\Windows\System32> netsh interface ip set dns name="Беспроводная сеть" source=dhcp
+
+PS C:\Windows\System32> ipconfig /flushdns
+
+Настройка протокола IP для Windows
+
+Кэш сопоставителя DNS успешно очищен.
+PS C:\Windows\System32> ping google.com
+
+Обмен пакетами с google.com [142.251.110.139] с 32 байтами данных:
+Превышен интервал ожидания для запроса.
+Ответ от 142.251.110.139: число байт=32 время=333мс TTL=112
+Ответ от 142.251.110.139: число байт=32 время=346мс TTL=112
+Ответ от 142.251.110.139: число байт=32 время=350мс TTL=112
+
+Статистика Ping для 142.251.110.139:
+Пакетов: отправлено = 4, получено = 3, потеряно = 1
+(25% потерь)
+Приблизительное время приема-передачи в мс:
+Минимальное = 333мсек, Максимальное = 350 мсек, Среднее = 343 мсек
+   [The name now resolves to 142.251.110.139. One of four packets timed out; the name was
+    resolved and the other three answered, so DNS is fixed. The loss is the slow Wi-Fi link.]
