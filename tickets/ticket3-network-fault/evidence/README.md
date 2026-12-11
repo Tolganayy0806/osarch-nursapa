@@ -14,5 +14,6 @@
 | windows-01-baseline-ipconfig-all.png | Before the fault: Ethernet0, DHCP, gateway and DNS both 192.168.134.2. |
 | windows-diagnosis.txt | The real CMD session on Windows, as text: names fail, IP works, DNS 192.0.2.1 found, fixed, names work. |
 | windows-second-person.txt | A second person (a classmate, on his own Windows computer) repeated the fix independently: DNS set to 192.0.2.1, IP works but names fail, `source=dhcp` restores names. |
+| linux-broken-and-fixed.txt | The same Linux fault as in the screenshots, re-created on 2026-12-11 and recorded as text: working route, then `use-routes: false` in netplan, `Network is unreachable`, no `default` line, gateway answers, then the restore from backup and the default route back (`proto dhcp`). Text version of linux-01 to linux-07. |
 
-Screenshots are used only for the broken Linux states, where the text was not saved at the time; everything from the fixed states is text.
+The Linux screenshots were taken first, when the text was not being saved. Afterwards I re-created the same fault and recorded it as text (linux-broken-and-fixed.txt), so every Linux state also exists as text.
