@@ -226,7 +226,7 @@ $htmlPath = Join-Path $outputDir 'fleet-report.html'
 
 $people | Select-Object EmployeeId, FullName, Department, Email, Hostname, HireDate,
     OS, MemoryGB, FreeDiskGB, UptimeDays, Status, Issue |
-    Export-Csv -Path $csvPath -NoTypeInformation -Encoding utf8BOM
+    Export-Csv -Path $csvPath -Encoding utf8BOM
 
 function ConvertTo-Section([string]$Title, [object[]]$Items) {
     if ($Items.Count -eq 0) { return "<h2>$Title</h2>`n<p>None.</p>" }
