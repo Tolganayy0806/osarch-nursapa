@@ -1,0 +1,58 @@
+Ticket 4 - the script run on another person's computer
+Date: 2026-12-21
+Who: a classmate, on her own Windows computer (hostname shaitan-mashina, Russian-language Windows, user folder C:\Users\Админ), PowerShell 7.7.1.
+She received only two files from me: Build-StaffReport.ps1 and staff-raw.csv, and a list of commands.
+The text below is copied from her terminal as it was sent to me. Notes in [brackets] are mine.
+
+=== Attempt 1: failed, the script was not in her folder ===
+PowerShell 7.7.1
+PS C:\Users\Админ\Desktop\Cticket4> cd C:\ticket4
+Set-Location: не удается найти путь "C:\ticket4", поскольку он не существует.
+PS C:\Users\Админ\Desktop\Cticket4> cd C:\Users\Админ\Desktop\Cticket4
+PS C:\Users\Админ\Desktop\Cticket4> Unblock-File .\Build-StaffReport.ps1
+Unblock-File: не удается найти путь "C:\Users\Админ\Desktop\Cticket4\Build-StaffReport.ps1", поскольку он не существует.
+PS C:\Users\Админ\Desktop\Cticket4> $PSVersionTable.PSVersion; hostname; Get-Date
+Major  Minor  Patch  PreReleaseLabel BuildLabel
+-----  -----  -----  --------------- ----------
+7      7      1
+shaitan-mashina
+[the date line of the output: 21 December 2026, 12:07]
+PS C:\Users\Админ\Desktop\Cticket4> .\Build-StaffReport.ps1 -InputPath .\staff-raw.csv -OutputDir .\out
+.\Build-StaffReport.ps1: Термин ".\Build-StaffReport.ps1" не распознается как имя, которое является именем для выполнения, функции, файла сценария или исполняемой программы.
+[Cause: the two files had not been copied into her folder yet. A setup mistake, not a script error. The script was not started.]
+
+=== Attempt 2: after the files were in the folder ===
+PS C:\Users\Админ\Desktop\Cticket4> Rename-Item ".\Build-StaffReport (2).ps1" "Build-StaffReport.ps1"
+Rename-Item: не удается найти путь "C:\Users\Админ\Desktop\Cticket4\Build-StaffReport (2).ps1", поскольку он не существует.
+PS C:\Users\Админ\Desktop\Cticket4> Rename-Item ".\staff-raw (2).csv" "staff-raw.csv"
+Rename-Item: не удается найти путь "C:\Users\Админ\Desktop\Cticket4\staff-raw (2).csv", поскольку он не существует.
+[The files already had the right names; the renaming step was not needed.]
+PS C:\Users\Админ\Desktop\Cticket4> Get-ChildItem
+
+Каталог: C:\Users\Админ\Desktop\Cticket4
+
+Mode LastWriteTime Length Name
+---- ------------- ------ ----
+d---- 21.12.2026 12:11 out
+-a--- 21.12.2026 12:03 7635 Build-StaffReport.ps1
+-a--- 21.12.2026 12:03 4519 staff-raw.csv
+
+PS C:\Users\Админ\Desktop\Cticket4> Unblock-File .\Build-StaffReport.ps1
+PS C:\Users\Админ\Desktop\Cticket4> .\Build-StaffReport.ps1 -InputPath .\staff-raw.csv -OutputDir .\out
+Rows in: 47 | duplicates removed: 5 | flagged: 4 | OK: 38
+Note: 2 date(s) with a slash were read as month/day/year (M/d/yyyy).
+Written: .\out\staff-clean.csv
+Written: .\out\staff-report.html
+PS C:\Users\Админ\Desktop\Cticket4> Get-ChildItem .\out
+
+Каталог: C:\Users\Админ\Desktop\Cticket4\out
+
+Mode LastWriteTime Length Name
+---- ------------- ------ ----
+-a--- 21.12.2026 12:12 5017 staff-clean.csv
+-a--- 21.12.2026 12:12 9480 staff-report.html
+
+PS C:\Users\Админ\Desktop\Cticket4> Get-Content .\out\staff-clean.csv -TotalCount 3U
+[The last command was mistyped ("3U"), so there is no output for it. It is not needed: the summary line above already shows the same numbers as my own run.]
+
+Result: on a different computer, with a different user name, a different folder and a Russian-language Windows, the script produced both files and the same numbers as on my computer: 47 rows in, 5 duplicates removed, 4 flagged, 38 OK.

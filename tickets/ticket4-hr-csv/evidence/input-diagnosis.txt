@@ -1,0 +1,91 @@
+Ticket 4 - what is wrong with staff-raw.csv
+Date: 2026-12-21. Run by me on my computer (PowerShell 7.7.1) from Git Bash. Commands that change nothing.
+Output is copied as it was printed. IDs are printed instead of names, so the text is readable in a terminal.
+
+=== 1. Rows, duplicates, departments ===
+> pwsh -NoProfile -Command '$s = Import-Csv ./tickets/ticket4-hr-csv/input/staff-raw.csv; "Rows: $($s.Count)"; "--- duplicate EmployeeID ---"; $s | Group-Object EmployeeID | Where-Object Count -gt 1 | ForEach-Object { "$($_.Name) x$($_.Count)" }; "--- duplicate Email (trimmed, lower case) ---"; $s | Where-Object { $_.Email.Trim() } | Group-Object { $_.Email.Trim().ToLower() } | Where-Object Count -gt 1 | ForEach-Object { "$($_.Name) x$($_.Count)" }; "--- Department, case-sensitive ---"; $s | Group-Object Department -CaseSensitive | ForEach-Object { "$($_.Count) [$($_.Name)]" }'
+Rows: 47
+--- duplicate EmployeeID ---
+1001 x2
+1005 x2
+1011 x2
+1020 x2
+1033 x2
+--- duplicate Email (trimmed, lower case) ---
+a.nurlanova@company.kz x2
+d.saparova@company.kz x2
+k.ussenov@company.kz x2
+l.sarsenova@company.kz x2
+m.ivanova@company.kz x2
+--- Department, case-sensitive ---
+1 []
+2 [FIN]
+1 [finance]
+5 [Finance]
+1 [hr]
+3 [HR]
+1 [hr ]
+4 [Human Resources]
+2 [I.T.]
+2 [Information Technology]
+2 [it]
+5 [IT]
+1 [it ]
+1 [operations]
+4 [Operations]
+1 [ops]
+1 [Ops]
+1 [sales]
+6 [Sales]
+2 [SALES]
+1 [Sales ]
+
+=== 2. Empty fields and dates ===
+> (one pwsh command: IsNullOrWhiteSpace on each required column, regex on HireDate, TryParseExact)
+--- empty fields ---
+FullName empty: ID 1041
+Email empty: ID 1039
+Department empty: ID 1040
+--- date formats ---
+13 dd.MM.yyyy
+9 M/d/yyyy
+25 yyyy-MM-dd
+--- slash dates, both parts 12 or less (ambiguous) ---
+ID 1003 4/12/2022
+ID 1028 6/6/2023
+ID 1032 11/11/2021
+ID 1008 3/3/2020
+ID 1016 12/1/2018
+--- slash dates with a part above 12 ---
+ID 1036 8/19/2024
+ID 1024 2/14/2021
+ID 1012 7/14/2023
+ID 1020 9/30/2016
+--- dates that do not exist ---
+ID 1042 [31.02.2023]
+
+=== 3. Names and e-mail ===
+> (one pwsh command: -ceq against ToLower() / ToUpper(), regex for spaces, -cmatch for capitals)
+--- names all lower case ---
+1003, 1021, 1033, 1009, 1005
+--- names ALL UPPER CASE ---
+1015, 1002, 1006, 1029, 1020
+--- names with double or trailing spaces ---
+1002, 1025, 1012
+--- e-mail with capitals ---
+1001, 1020
+--- e-mail with trailing space ---
+1033, 1005
+--- e-mail not like name@company.kz after trim ---
+
+--- EmployeeID or Salary not a plain number ---
+
+--- looks like a test record ---
+1042
+
+=== 4. Is the "strange names" problem an encoding problem? ===
+> file input/staff-raw.csv && head -c 3 input/staff-raw.csv | od -An -tx1 && grep -c $'\r' input/staff-raw.csv
+input/staff-raw.csv: CSV Unicode text, UTF-8 text
+ 45 6d 70
+0
+(UTF-8, no byte order mark: the first bytes 45 6d 70 are the letters "Emp"; no CRLF line endings. The Kazakh and Russian letters are intact, so the names look strange because of letter case and spaces, not because of the encoding.)
