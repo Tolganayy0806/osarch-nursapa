@@ -1,0 +1,77 @@
+> Get-Help .\Build-StaffReport.ps1 -Full
+
+NAME
+    C:\Users\Asus\Desktop\Githubrepo\tickets\ticket4-hr-csv\Build-StaffReport.ps1
+    
+SYNOPSIS
+    Cleans the HR staff export and builds a report by department.
+    
+    
+SYNTAX
+    C:\Users\Asus\Desktop\Githubrepo\tickets\ticket4-hr-csv\Build-StaffReport.ps1 [-InputPath] <String> [-OutputDir] <St
+    ring> [<CommonParameters>]
+    
+    
+DESCRIPTION
+    Reads the HR staff CSV, cleans it and writes two files into OutputDir:
+    staff-clean.csv and staff-report.html.
+    
+    Cleaning rules:
+      * Spaces around and inside values are trimmed; the e-mail is lower-cased;
+        names are written as Title Case.
+      * Department spellings are mapped to IT, Finance, HR, Sales or Operations.
+      * HireDate is accepted as yyyy-MM-dd, dd.MM.yyyy or M/d/yyyy and written as yyyy-MM-dd.
+      * Duplicates are removed by e-mail AFTER normalising; the first row is kept.
+      * A row that cannot be repaired (empty required field, unknown department,
+        date that does not exist) stays in the output with Status = FLAGGED and the
+        reason in Issue. Nothing is dropped silently.
+    
+    A summary is printed: rows in, duplicates removed, rows flagged, rows OK.
+    Exit code 0 on success, 1 when the input file is missing or unreadable.
+    
+
+PARAMETERS
+    -InputPath <String>
+        Path to the source CSV.
+        
+        Required?                    true
+        Position?                    1
+        Default value                
+        Accept pipeline input?       false
+        Aliases                      
+        Accept wildcard characters?  false
+        
+    -OutputDir <String>
+        Directory for staff-clean.csv and staff-report.html. It is created if missing.
+        
+        Required?                    true
+        Position?                    2
+        Default value                
+        Accept pipeline input?       false
+        Aliases                      
+        Accept wildcard characters?  false
+        
+    <CommonParameters>
+        This cmdlet supports the common parameters: Verbose, Debug,
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+        OutBuffer, PipelineVariable, and OutVariable. For more information, see
+        about_CommonParameters (https://go.microsoft.com/fwlink/?LinkID=113216). 
+    
+INPUTS
+    
+OUTPUTS
+    
+    -------------------------- EXAMPLE 1 --------------------------
+    
+    PS > .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output
+    
+    
+    
+    
+    
+    
+    
+RELATED LINKS
+
+
+

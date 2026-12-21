@@ -1,0 +1,3 @@
+> .\Build-StaffReport.ps1 -InputPath .\nope.csv -OutputDir .\output
+Write-Error: Input file not found: ./nope.csv
+exit code: 1
