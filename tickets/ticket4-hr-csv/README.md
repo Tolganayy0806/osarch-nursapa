@@ -93,6 +93,7 @@ The report counts 42 people (the 38 OK rows plus the 4 flagged rows, which stay 
 - [evidence/get-help-output.txt](evidence/get-help-output.txt): `Get-Help` works on my own script, so the comment-based help is real.
 - [evidence/missing-file-error.txt](evidence/missing-file-error.txt): a wrong path gives `Input file not found` and exit code 1, with no stack trace.
 - [evidence/run-on-another-machine.txt](evidence/run-on-another-machine.txt): a classmate ran the script on her own computer; same numbers as mine. Her first attempt is included, because it failed (files not in her folder).
+- [reply-to-hr.md](reply-to-hr.md): the answer to Aliya, with the findings and the 3 open questions.
 
 ## What did not work the first time
 
