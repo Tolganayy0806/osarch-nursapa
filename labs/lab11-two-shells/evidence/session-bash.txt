@@ -1,0 +1,110 @@
+Lab 11 - bash session
+Host: lab01   Date: 2026-12-23 11:05:46 UTC
+OS: Ubuntu 26.04.1 LTS   Kernel: 7.0.0-42-generic   User: tolganay
+
+$ /home/tolganay/tool.sh 1
+== Disk usage ==
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  9.8G  5.0G  4.3G  54% /
+/dev/sda2                          1.8G  188M  1.5G  12% /boot
+[exit code: 0]
+
+$ /home/tolganay/tool.sh disk
+== Disk usage ==
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  9.8G  5.0G  4.3G  54% /
+/dev/sda2                          1.8G  188M  1.5G  12% /boot
+[exit code: 0]
+
+$ /home/tolganay/tool.sh 2 /var/log 5
+== The 5 largest files under /var/log ==
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000008b43-0006612b73b9a95a.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000004d7f-00065fabcd4b4f09.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000004257-00065f8581150943.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000003942-00065f856b689469.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000001d01-00065e0894fda88c.journal
+(note: 2 item(s) could not be read and were skipped)
+[exit code: 0]
+
+$ /home/tolganay/tool.sh largest /etc 3
+== The 3 largest files under /etc ==
+       0.6 MB  /etc/ssh/moduli
+       0.2 MB  /etc/ssl/certs/ca-certificates.crt
+       0.1 MB  /etc/lvm/lvm.conf
+(note: 7 item(s) could not be read and were skipped)
+[exit code: 0]
+
+$ /home/tolganay/tool.sh 3
+== Last 20 log entries ==
+Dec 23 11:05:05 lab01 systemd[2707]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+Dec 23 11:05:05 lab01 systemd[2707]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+Dec 23 11:05:05 lab01 systemd[2707]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+Dec 23 11:05:05 lab01 systemd[2707]: Reached target sockets.target - Sockets.
+Dec 23 11:05:05 lab01 systemd[2707]: Reached target basic.target - Basic System.
+Dec 23 11:05:05 lab01 systemd[2707]: Reached target default.target - Main User Target.
+Dec 23 11:05:05 lab01 systemd[2707]: Startup finished in 94ms.
+Dec 23 11:05:05 lab01 systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 23 11:05:05 lab01 systemd[1]: Started session-5.scope - Session 5 of User tolganay.
+Dec 23 11:05:06 lab01 crontab[2905]: (tolganay) LIST (tolganay)
+Dec 23 11:05:06 lab01 crontab[2904]: (tolganay) REPLACE (tolganay)
+Dec 23 11:05:06 lab01 crontab[2907]: (tolganay) LIST (tolganay)
+Dec 23 11:05:33 lab01 sshd-session[2779]: Received disconnect from 192.168.134.1 port 64159:11: disconnected by user
+Dec 23 11:05:33 lab01 sshd-session[2779]: Disconnected from user tolganay 192.168.134.1 port 64159
+Dec 23 11:05:33 lab01 sshd-session[2701]: pam_unix(sshd:session): session closed for user tolganay
+Dec 23 11:05:33 lab01 systemd-logind[1598]: Session 5 logged out. Waiting for processes to exit.
+Dec 23 11:05:46 lab01 sshd-session[2910]: Accepted password for tolganay from 192.168.134.1 port 64175 ssh2
+Dec 23 11:05:46 lab01 sshd-session[2910]: pam_unix(sshd:session): session opened for user tolganay(uid=1000) by tolganay(uid=0)
+Dec 23 11:05:46 lab01 systemd-logind[1598]: New session '7' of user 'tolganay' with class 'user' and type 'tty'.
+Dec 23 11:05:46 lab01 systemd[1]: Started session-7.scope - Session 7 of User tolganay.
+[exit code: 0]
+
+$ /home/tolganay/tool.sh 4
+== Logged-on users ==
+(nobody is logged on)
+[exit code: 0]
+
+--- the interactive menu, fed with the answers 1, 2, /var/log, 4, q (a pipe, so the answers are not echoed) ---
+
+1) Disk usage
+2) Largest files under a path
+3) Last 20 log entries
+4) Logged-on users
+q) Quit
+== Disk usage ==
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  9.8G  5.0G  4.3G  54% /
+/dev/sda2                          1.8G  188M  1.5G  12% /boot
+
+1) Disk usage
+2) Largest files under a path
+3) Last 20 log entries
+4) Logged-on users
+q) Quit
+== The 10 largest files under /var/log ==
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000008b43-0006612b73b9a95a.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000004d7f-00065fabcd4b4f09.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000004257-00065f8581150943.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000003942-00065f856b689469.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000001d01-00065e0894fda88c.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-00000000000008fa-00065ddd3a248db8.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@0006612b73b9aaae-d32c704b988064c9.journal~
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@00065f856b689579-4dde7b96ea2ce1e2.journal~
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/system@10e5a921b9c841c5b38e73c2a7595324-00000000000095cb-000661b4f5ca85b5.journal
+(note: 2 item(s) could not be read and were skipped)
+
+1) Disk usage
+2) Largest files under a path
+3) Last 20 log entries
+4) Logged-on users
+q) Quit
+== Logged-on users ==
+(nobody is logged on)
+
+1) Disk usage
+2) Largest files under a path
+3) Last 20 log entries
+4) Logged-on users
+q) Quit
+Bye.
+[exit code: 0]

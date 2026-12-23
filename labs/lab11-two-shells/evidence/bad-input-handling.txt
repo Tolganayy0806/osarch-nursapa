@@ -1,0 +1,118 @@
+Lab 11 - bad input, bash version
+
+$ /home/tolganay/tool.sh 9
+tool.sh: '9' is not a menu entry. Use 1-4 or disk, largest, log, users.
+[exit code: 2]
+
+$ /home/tolganay/tool.sh disk,
+tool.sh: 'disk,' is not a menu entry. Use 1-4 or disk, largest, log, users.
+[exit code: 2]
+
+$ /home/tolganay/tool.sh 2 /nope
+tool.sh: path '/nope' does not exist. Give an existing folder, for example /var/log.
+[exit code: 2]
+
+$ /home/tolganay/tool.sh 2 /etc/hostname
+tool.sh: '/etc/hostname' is a file, not a folder. Give a folder path.
+[exit code: 2]
+
+$ /home/tolganay/tool.sh 2 /etc 0
+tool.sh: COUNT must be a whole number above 0, got '0'.
+[exit code: 2]
+
+$ /home/tolganay/tool.sh 2 /etc ten
+tool.sh: COUNT must be a whole number above 0, got 'ten'.
+[exit code: 2]
+
+$ /home/tolganay/tool.sh 1 2 3 4
+usage: tool.sh [ENTRY [PATH [COUNT]]]
+  no arguments     show a menu
+  ENTRY            1|disk  2|largest  3|log  4|users
+  PATH             folder for 'largest' (default: current folder)
+  COUNT            how many files for 'largest' (default 10)
+  -h, --help       show this help
+tool.sh: too many arguments.
+[exit code: 2]
+
+$ /home/tolganay/tool.sh 2 /home/tolganay/lab11-noaccess
+tool.sh: no permission to read '/home/tolganay/lab11-noaccess'. Try a folder you own, or run with sudo.
+[exit code: 1]
+
+--- the ERR trap: a copy of the tool with one command forced to fail (false) inside show_users, to show that the trap names the line ---
+
+$ /tmp/tool-trap-demo.sh 4
+tool.sh: error on line 66: false failed
+[exit code: 1]
+
+Lab 11 - bad input, PowerShell version
+
+PS> tool.ps1 -Action Bogus
+tool.ps1: 'Bogus' is not an entry. Use Disk, Largest, Log or Users.
+[exit code: 2]
+
+PS> tool.ps1 -Action Largest -Path C:\nope
+tool.ps1: path 'C:\nope' does not exist. Give a folder that exists, for example C:\Windows\Temp.
+[exit code: 2]
+
+PS> tool.ps1 -Action Largest -Path C:\Windows\win.ini
+tool.ps1: 'C:\Windows\win.ini' is a file, not a folder. Give a folder path.
+[exit code: 2]
+
+PS> tool.ps1 -Action Largest -Path C:\Windows -Count 0
+tool.ps1: Count must be a whole number from 1 to 1000, got '0'.
+[exit code: 2]
+
+PS> tool.ps1 -Action Largest -Path C:\Windows -Count ten
+tool.ps1: Count must be a whole number from 1 to 1000, got 'ten'.
+[exit code: 2]
+
+Folder that exists but cannot be read completely (unreadable items are counted, not hidden):
+PS> tool.ps1 -Action Largest -Path C:\Windows\System32\config -Count 3
+The 3 largest files under C:\Windows\System32\config
+
+(note: 1 item(s) could not be read and were skipped)
+[exit code: 0]
+
+--- exit code 1: a copy of the tool with one entry forced to fail ---
+PS> tool.ps1 -Action Users
+tool.ps1: forced failure for the demo
+[exit code: 1]
+
+--- Get-Help works on the tool ---
+
+NAME
+    C:\lab11\tool.ps1
+    
+SYNOPSIS
+    Four small administration tasks, as a menu or one at a time.
+    
+    
+SYNTAX
+    C:\lab11\tool.ps1 [[-Action] <String>] [[-Path] <String>] 
+    [[-Count] <String>] [<CommonParameters>]
+    
+    
+DESCRIPTION
+    Without -Action, shows a menu. With -Action, runs one entry 
+    and exits,
+    which is how the scheduled task calls it.
+    Entries: Disk (disk usage), Largest (the largest files under 
+    a path),
+    Log (last 20 System log entries), Users (who is logged on).
+    Exit codes: 0 success, 1 failed while working, 2 bad input 
+    (same as tool.sh).
+    
+
+RELATED LINKS
+
+REMARKS
+    To see the examples, type: "get-help C:\lab11\tool.ps1 
+    -examples".
+    For more information, type: "get-help C:\lab11\tool.ps1 
+    -detailed".
+    For technical information, type: "get-help C:\lab11\tool.ps1 
+    -full".
+
+
+
+

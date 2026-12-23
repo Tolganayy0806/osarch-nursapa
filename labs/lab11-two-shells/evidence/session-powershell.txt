@@ -1,0 +1,126 @@
+Lab 11 - PowerShell session
+Host: DESKTOP-4467D2D   Date: 2026-12-23 16:36:02   User: Tolganay
+OS: Microsoft Windows 11 Enterprise Evaluation build 26300   PowerShell: 5.1.26100.9711
+
+PS> tool.ps1 -Action Disk
+Disk usage
+
+Name UsedGB FreeGB Root
+---- ------ ------ ----
+C      26.9     36 C:\ 
+D       7.7      0 D:\ 
+E         0      2 E:\ 
+
+
+
+[exit code: 0]
+
+PS> tool.ps1 -Action Largest -Path C:\Windows\System32 -Count 5
+The 5 largest files under C:\Windows\System32
+
+SizeMB FullName                                                                 
+------ --------                                                                 
+327.75 C:\Windows\System32\Microsoft-Edge-WebView\msedge.dll                    
+226.71 C:\Windows\System32\MRT.exe                                              
+ 96.21 C:\Windows\System32\SecureBootUpdates\BucketConfidenceData.cab           
+ 85.61 C:\Windows\System32\OneDriveSetup.exe                                    
+    80 C:\Windows\System32\catroot2\{F750E6C3-38EE-11D1-85E5-00C04FC295EE}\catdb
+
+
+
+(note: 18 item(s) could not be read and were skipped)
+[exit code: 0]
+
+PS> tool.ps1 -Action Log
+Last 20 System log entries
+
+TimeCreated           LevelDisplayName ProviderName                          Message                                                                                                                    
+-----------           ---------------- ------------                          -------                                                                                                                    
+12/23/2026 4:32:48 PM Information      Display                               A caller specified the SDC_FORCE_MODE_ENUMERATION flag in a call to the SetDisplayConfig() API                             
+12/23/2026 4:31:03 PM Information      Display                               A caller specified the SDC_FORCE_MODE_ENUMERATION flag in a call to the SetDisplayConfig() API                             
+12/23/2026 4:31:01 PM Information      Display                               A caller specified the SDC_FORCE_MODE_ENUMERATION flag in a call to the SetDisplayConfig() API                             
+12/23/2026 4:21:53 PM Information      Microsoft-Windows-Kernel-Power        The system session has transitioned from 1 to 3.                                                                           
+12/23/2026 4:21:51 PM Information      Display                               A caller specified the SDC_FORCE_MODE_ENUMERATION flag in a call to the SetDisplayConfig() API                             
+12/23/2026 4:21:51 PM Information      Display                               A caller specified the SDC_FORCE_MODE_ENUMERATION flag in a call to the SetDisplayConfig() API                             
+12/23/2026 4:21:45 PM Information      Microsoft-Windows-Kernel-Power        The system session has transitioned from 0 to 1.                                                                           
+12/23/2026 4:21:09 PM Information      Microsoft-Windows-WindowsUpdateClient Installation Successful: Windows successfully installed the following update: Update for Microsoft Defender Antivirus      
+                                                                             antimalware platform - KB4052623 (Version 4.18.26110.10) - Current Channel (Broad)                                         
+12/23/2026 4:21:09 PM Information      Service Control Manager               The start type of the Microsoft WdAiNisDrv Driver service was changed from demand start to disabled.                       
+12/23/2026 4:21:03 PM Information      Service Control Manager               A service was installed in the system.                                                                                     
+12/23/2026 4:21:03 PM Information      Microsoft-Windows-FilterManager       File System Filter 'WdFilter' (10.0, ?1996?-?05?-?21T11:53:52.000000000Z) has successfully loaded and registered with      
+                                                                             Filter Manager.                                                                                                            
+12/23/2026 4:20:57 PM Information      Microsoft-Windows-Kernel-General      The access history in hive \??\C:\ProgramData\Microsoft\Provisioning\Microsoft-Desktop-Provisioning-Sequence.dat was       
+                                                                             cleared updating 0 keys and creating 0 modified pages.                                                                     
+12/23/2026 4:20:57 PM Information      Microsoft-Windows-FilterManager       File System Filter 'WdFilter' (Version 10.0, ?2097?-?12?-?25T09:10:10.000000000Z) unloaded successfully.                   
+12/23/2026 4:20:56 PM Information      Service Control Manager               The start type of the Microsoft WdAiNisDrv Driver service was changed from disabled to demand start.                       
+12/23/2026 4:20:48 PM Information      Microsoft-Windows-WindowsUpdateClient Installation Started: Windows has started installing the following update: Update for Microsoft Defender Antivirus         
+                                                                             antimalware platform - KB4052623 (Version 4.18.26110.10) - Current Channel (Broad)                                         
+12/23/2026 4:20:47 PM Information      Microsoft-Windows-WindowsUpdateClient Windows Update started downloading an update.                                                                              
+12/23/2026 4:20:47 PM Error            Microsoft-Windows-WindowsUpdateClient Installation Failure: Windows failed to install the following update with error 0x80242016: 2026-11 Security Update        
+                                                                             (KB5132061) (26300.9974).                                                                                                  
+12/23/2026 4:16:28 PM Information      Service Control Manager               The start type of the Background Intelligent Transfer Service service was changed from demand start to auto start.         
+12/23/2026 4:15:54 PM Information      Service Control Manager               The start type of the Background Intelligent Transfer Service service was changed from auto start to demand start.         
+12/23/2026 4:15:26 PM Information      Microsoft-Windows-Kernel-General      The access history in hive                                                                                                 
+                                                                             \??\C:\Users\Tolganay\AppData\Local\Packages\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\Settings\settings.dat was 
+                                                                             cleared updating 6 keys and creating 1 modified pages.                                                                     
+
+
+
+[exit code: 0]
+
+PS> tool.ps1 -Action Users
+Logged-on users
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+>tolganay              console             1  Active      none   12/23/2026 4:10 PM
+
+[exit code: 0]
+
+--- the interactive menu, fed with the answers 1, 2, C:\Windows\Temp, 4, q ---
+
+1) Disk usage
+2) Largest files under a path
+3) Last 20 log entries
+4) Logged-on users
+q) Quit
+1
+Disk usage
+
+Name UsedGB FreeGB Root
+---- ------ ------ ----
+C      26.9     36 C:\ 
+D       7.7      0 D:\ 
+E         0      2 E:\ 
+
+
+
+
+1) Disk usage
+2) Largest files under a path
+3) Last 20 log entries
+4) Logged-on users
+q) Quit
+2
+C:\Windows\Temp
+The 10 largest files under C:\Windows\Temp
+
+(note: 1 item(s) could not be read and were skipped)
+
+1) Disk usage
+2) Largest files under a path
+3) Last 20 log entries
+4) Logged-on users
+q) Quit
+4
+Logged-on users
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+>tolganay              console             1  Active      none   12/23/2026 4:10 PM
+
+
+1) Disk usage
+2) Largest files under a path
+3) Last 20 log entries
+4) Logged-on users
+q) Quit
+q
+Bye.
+[exit code: 0]

@@ -1,0 +1,7 @@
+Lab 11 - ShellCheck, bash version
+$ shellcheck --version
+ShellCheck - shell script analysis tool
+version: 0.11.0
+
+$ shellcheck /home/tolganay/tool.sh
+[exit code: 0]  (no output above = clean)
