@@ -1,6 +1,6 @@
 # Lab 11 — One tool, two shells
 
-**Pair:** [name of your pair, or "none, worked alone"]
+**Pair:** none
 **Driver first half:** [who typed first, or "me"]
 **Machine:** `lab01` (Ubuntu, bash, ShellCheck 0.11.0, cron) and `DESKTOP-4467D2D` (Windows 11 Enterprise Evaluation, build 26300, Windows PowerShell 5.1)
 **Date:** 2026-12-23
