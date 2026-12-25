@@ -173,6 +173,8 @@ function New-Employee {
     try {
         Add-LocalGroupMember -Group 'Users' -Member $Name
         Add-LocalGroupMember -Group $GroupName -Member $Name
+        net user $Name /passwordreq:yes | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "net user /passwordreq:yes failed with code $LASTEXITCODE" }
         net user $Name /logonpasswordchg:yes | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "net user /logonpasswordchg:yes failed with code $LASTEXITCODE" }
         # Verify the end state instead of assuming it.
