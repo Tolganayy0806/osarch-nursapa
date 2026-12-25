@@ -1,0 +1,34 @@
+Lab 11+12 - scheduled run, cron (Linux)
+Host: lab01   Time now: 2026-12-25 11:56:00 UTC
+
+$ crontab -l
+* * * * * /home/tolganay/tool.sh disk >> /home/tolganay/disk.log 2>&1
+
+Waiting 130 seconds so that cron fires at least twice...
+
+$ cat ~/disk.log
+== Disk usage ==
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  9.8G  4.8G  4.5G  52% /
+/dev/sda2                          1.8G  183M  1.5G  12% /boot
+== Disk usage ==
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  9.8G  4.8G  4.5G  52% /
+/dev/sda2                          1.8G  183M  1.5G  12% /boot
+== Disk usage ==
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  9.8G  4.8G  4.5G  52% /
+/dev/sda2                          1.8G  183M  1.5G  12% /boot
+
+$ journalctl -u cron --no-pager -n 6   (cron's own record of the runs, with times)
+Dec 25 11:57:01 lab01 CRON[2583]: pam_unix(cron:session): session opened for user tolganay(uid=1000) by tolganay(uid=0)
+Dec 25 11:57:01 lab01 CRON[2585]: (tolganay) CMD (/home/tolganay/tool.sh disk >> /home/tolganay/disk.log 2>&1)
+Dec 25 11:57:01 lab01 CRON[2583]: pam_unix(cron:session): session closed for user tolganay
+Dec 25 11:58:01 lab01 CRON[2588]: pam_unix(cron:session): session opened for user tolganay(uid=1000) by tolganay(uid=0)
+Dec 25 11:58:01 lab01 CRON[2590]: (tolganay) CMD (/home/tolganay/tool.sh disk >> /home/tolganay/disk.log 2>&1)
+Dec 25 11:58:01 lab01 CRON[2588]: pam_unix(cron:session): session closed for user tolganay
+
+(the line was removed again; crontab -l now shows:)
+
+$ crontab -l
+[exit code: 0]

@@ -1,0 +1,198 @@
+Lab 11+12 - Linux session
+Host: lab01   Date: 2026-12-25 11:56:00 UTC   OS: Ubuntu 26.04.1 LTS   Run by: tolganay
+
+== the menu, once (the answers 5, dabenova, q are fed by a pipe, so they are not echoed) ==
+
+1) Disk usage
+2) Largest files under a path
+3) Last 20 log entries
+4) Who is logged on
+5) Show one account and its groups
+6) Onboard a new employee (needs sudo)
+q) Quit
+== Account check: dabenova ==
+account 'dabenova': does not exist
+
+1) Disk usage
+2) Largest files under a path
+3) Last 20 log entries
+4) Who is logged on
+5) Show one account and its groups
+6) Onboard a new employee (needs sudo)
+q) Quit
+Bye.
+[exit code: 0]
+
+######## entries ########
+
+$ ./tool.sh disk
+== Disk usage ==
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  9.8G  4.8G  4.5G  52% /
+/dev/sda2                          1.8G  183M  1.5G  12% /boot
+[exit code: 0]
+
+$ ./tool.sh users
+== Logged-on users ==
+1000     seat0        2026-12-25 11:53
+1000     tty1         2026-12-25 11:53
+[exit code: 0]
+
+$ ./tool.sh largest /var/log 3
+== The 3 largest files under /var/log ==
+      16.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/system@00066373f8920004-eda1077f1f185fe1.journal~
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000009f05-000661b4fdc417e5.journal
+       8.0 MB  /var/log/journal/8944560b285c440387fc373d7d8f5cfb/user-1000@10e5a921b9c841c5b38e73c2a7595324-0000000000008b43-0006612b73b9a95a.journal
+(note: 2 item(s) could not be read and were skipped)
+[exit code: 0]
+
+$ ./tool.sh log
+== Last 20 log entries ==
+Dec 25 11:56:00 lab01 sudo[2416]: pam_unix(sudo:session): session opened for user tolganay(uid=1000) by tolganay(uid=0)
+Dec 25 11:56:00 lab01 sudo[2416]: root : TTY=/dev/pts/1 ; PWD=/home/tolganay ; USER=tolganay ; COMMAND=/home/tolganay/tool.sh
+Dec 25 11:56:00 lab01 sudo[2416]: pam_unix(sudo:session): session closed for user tolganay
+Dec 25 11:56:00 lab01 sudo[2422]: pam_unix(sudo:session): session opened for user tolganay(uid=1000) by tolganay(uid=0)
+Dec 25 11:56:00 lab01 sudo[2422]: root : TTY=/dev/pts/1 ; PWD=/home/tolganay ; USER=tolganay ; COMMAND=/home/tolganay/tool.sh disk
+Dec 25 11:56:00 lab01 sudo[2422]: pam_unix(sudo:session): session closed for user tolganay
+Dec 25 11:56:00 lab01 sudo[2427]: pam_unix(sudo:session): session opened for user tolganay(uid=1000) by tolganay(uid=0)
+Dec 25 11:56:00 lab01 sudo[2427]: root : TTY=/dev/pts/1 ; PWD=/home/tolganay ; USER=tolganay ; COMMAND=/home/tolganay/tool.sh users
+Dec 25 11:56:00 lab01 kernel: audit: type=1400 audit(1798199760.201:205): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=2432 comm="who" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 25 11:56:00 lab01 kernel: audit: type=1400 audit(1798199760.201:206): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=2432 comm="who" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 25 11:56:00 lab01 kernel: audit: type=1400 audit(1798199760.201:207): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=2432 comm="who" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 25 11:56:00 lab01 kernel: audit: type=1400 audit(1798199760.201:208): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=2432 comm="who" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 25 11:56:00 lab01 kernel: audit: type=1400 audit(1798199760.202:209): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=2432 comm="who" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 25 11:56:00 lab01 kernel: audit: type=1400 audit(1798199760.202:210): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=2432 comm="who" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 25 11:56:00 lab01 sudo[2427]: pam_unix(sudo:session): session closed for user tolganay
+Dec 25 11:56:00 lab01 sudo[2433]: pam_unix(sudo:session): session opened for user tolganay(uid=1000) by tolganay(uid=0)
+Dec 25 11:56:00 lab01 sudo[2433]: root : TTY=/dev/pts/1 ; PWD=/home/tolganay ; USER=tolganay ; COMMAND=/home/tolganay/tool.sh largest /var/log 3
+Dec 25 11:56:00 lab01 sudo[2433]: pam_unix(sudo:session): session closed for user tolganay
+Dec 25 11:56:00 lab01 sudo[2456]: pam_unix(sudo:session): session opened for user tolganay(uid=1000) by tolganay(uid=0)
+Dec 25 11:56:00 lab01 sudo[2456]: root : TTY=/dev/pts/1 ; PWD=/home/tolganay ; USER=tolganay ; COMMAND=/home/tolganay/tool.sh log
+[exit code: 0]
+
+######## help and bad calls ########
+
+$ ./tool.sh -h
+usage: tool.sh [ENTRY [ARGUMENT...]]
+  (no arguments)           show a menu
+  disk                     disk usage
+  largest [PATH [COUNT]]   the largest files under PATH (default .), COUNT default 10
+  log                      the last 20 log entries
+  users                    who is logged on
+  check USER               show one account and its groups
+  newuser USER             onboard a new employee (run with sudo)
+  -h, --help               show this help
+[exit code: 0]
+
+$ ./tool.sh dsk
+tool.sh: 'dsk' is not an entry. Use disk, largest, log, users, check or newuser.
+[exit code: 2]
+
+$ ./tool.sh check
+tool.sh: give a user name, for example: tool.sh check dabenova
+[exit code: 2]
+
+$ ./tool.sh check 1x
+tool.sh: user name must be 3–16 lowercase letters or digits, got '1x'
+[exit code: 2]
+
+$ ./tool.sh newuser Dana Abenova
+tool.sh: user name must be 3–16 lowercase letters or digits, got 'Dana Abenova'
+[exit code: 2]
+
+######## onboarding, in the order of the brief ########
+
+--- state before
+-- accounts with UID 1000 or more (getent passwd)
+tolganay:1000:1000:/home/tolganay:/bin/bash
+-- groups staff and dabenova (getent group)
+(none of them exists)
+-- home directories (mode owner:group path)
+drwxr-x--- tolganay:tolganay /home/tolganay
+
+### 1. check before: the account does not exist
+
+$ ./tool.sh check dabenova
+== Account check: dabenova ==
+account 'dabenova': does not exist
+[exit code: 0]
+
+### 2a. newuser by a normal user: one line, not a crash
+
+$ ./tool.sh newuser dabenova
+tool.sh: creating an account needs root. Run: sudo ./tool.sh newuser dabenova
+[exit code: 1]
+
+### 2b. newuser with sudo: the onboarding
+
+$ sudo ./tool.sh newuser dabenova
+== Onboarded 'dabenova' ==
+== Account check: dabenova ==
+account 'dabenova': exists
+uid=1001(dabenova) gid=1002(dabenova) groups=1002(dabenova),1001(staff)
+passwd entry: dabenova:x:1001:1002::/home/dabenova:/bin/bash
+drwxr-x--- 2 dabenova dabenova 4096 Dec 25 11:56 /home/dabenova
+groups: dabenova staff 
+administrator rights: no
+Last password change					: password must be changed
+Password expires					: password must be changed
+Password inactive					: password must be changed
+Account expires						: never
+Minimum number of days between password change		: 0
+Maximum number of days between password change		: 99999
+Number of days of warning before password expires	: 7
+[exit code: 0]
+
+### 3. check after, to compare with the end-state table in the README
+
+$ sudo ./tool.sh check dabenova
+== Account check: dabenova ==
+account 'dabenova': exists
+uid=1001(dabenova) gid=1002(dabenova) groups=1002(dabenova),1001(staff)
+passwd entry: dabenova:x:1001:1002::/home/dabenova:/bin/bash
+drwxr-x--- 2 dabenova dabenova 4096 Dec 25 11:56 /home/dabenova
+groups: dabenova staff 
+administrator rights: no
+Last password change					: password must be changed
+Password expires					: password must be changed
+Password inactive					: password must be changed
+Account expires						: never
+Minimum number of days between password change		: 0
+Maximum number of days between password change		: 99999
+Number of days of warning before password expires	: 7
+[exit code: 0]
+
+--- state after
+-- accounts with UID 1000 or more (getent passwd)
+tolganay:1000:1000:/home/tolganay:/bin/bash
+dabenova:1001:1002:/home/dabenova:/bin/bash
+-- groups staff and dabenova (getent group)
+staff:x:1001:dabenova
+dabenova:x:1002:
+-- home directories (mode owner:group path)
+drwxr-x--- dabenova:dabenova /home/dabenova
+drwxr-x--- tolganay:tolganay /home/tolganay
+
+--- diff -u before after: exactly the end state, nothing else
+--- /home/tolganay/l12-evidence/before.tmp	2026-12-25 11:56:00.318272673 +0000
++++ /home/tolganay/l12-evidence/after.tmp	2026-12-25 11:56:00.438279910 +0000
+@@ -1,6 +1,9 @@
+ -- accounts with UID 1000 or more (getent passwd)
+ tolganay:1000:1000:/home/tolganay:/bin/bash
++dabenova:1001:1002:/home/dabenova:/bin/bash
+ -- groups staff and dabenova (getent group)
+-(none of them exists)
++staff:x:1001:dabenova
++dabenova:x:1002:
+ -- home directories (mode owner:group path)
++drwxr-x--- dabenova:dabenova /home/dabenova
+ drwxr-x--- tolganay:tolganay /home/tolganay
+
+### 4. newuser again: it must refuse and change nothing
+
+$ sudo ./tool.sh newuser dabenova
+tool.sh: account 'dabenova' already exists - nothing changed.
+[exit code: 3]
+
+--- diff -u after (first run) after (second run)
+(no differences: the second run changed nothing)

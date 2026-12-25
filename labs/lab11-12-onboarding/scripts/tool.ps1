@@ -64,7 +64,7 @@ function Test-Input {
     if ($Action -in 'Check', 'NewUser') {
         if (-not $UserName) { return "give a user name, for example: tool.ps1 -Action $Action -UserName dabenova" }
         if ($UserName -cnotmatch '^[a-z][a-z0-9]{2,15}$') {
-            return "user name must be 3–16 lowercase letters or digits, got '$UserName'"
+            return "user name must be 3$([char]0x2013)16 lowercase letters or digits, got '$UserName'"
         }
     }
     if ($Action -eq 'Largest' -or -not $Action) {
