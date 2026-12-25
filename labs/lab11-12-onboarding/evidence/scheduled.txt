@@ -1,3 +1,5 @@
+########## Linux ##########
+
 Lab 11+12 - scheduled run, cron (Linux)
 Host: lab01   Time now: 2026-12-25 11:56:00 UTC
 
@@ -32,3 +34,53 @@ Dec 25 11:58:01 lab01 CRON[2588]: pam_unix(cron:session): session closed for use
 
 $ crontab -l
 [exit code: 0]
+
+
+########## Windows ##########
+
+Lab 11+12 - scheduled run, Windows scheduled task
+Host: DESKTOP-4467D2D   Time now: 2026-12-25 17:11:39
+
+PS> Get-ScheduledTask -TaskName Lab11-Disk
+
+TaskName   State
+--------   -----
+Lab11-Disk Ready
+
+
+
+Waiting 170 seconds so that the task fires at least twice...
+PS> Get-ScheduledTaskInfo Lab11-Disk   (LastTaskResult 0 = success)
+
+
+LastRunTime        : 12/25/2026 5:13:42 PM
+LastTaskResult     : 0
+NumberOfMissedRuns : 0
+
+
+
+
+PS> Get-Content C:\lab12\disk.log
+Disk usage
+
+Name UsedGB FreeGB Root
+---- ------ ------ ----
+C      27.2   35.7 C:\ 
+D       7.7      0 D:\ 
+E         0      2 E:\ 
+
+
+
+Disk usage
+
+Name UsedGB FreeGB Root
+---- ------ ------ ----
+C      27.2   35.7 C:\ 
+D       7.7      0 D:\ 
+E         0      2 E:\ 
+
+
+
+
+(the task was removed again; Get-ScheduledTask -TaskName Lab11-Disk now says)
+No MSFT_ScheduledTask objects found with property 'TaskName' equal to 'Lab11-Disk'.  Verify the value of the property and retry.

@@ -1,0 +1,290 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261225171130
+Username: DESKTOP-4467D2D\Tolganay
+RunAs User: DESKTOP-4467D2D\Tolganay
+Configuration Name: 
+Machine: DESKTOP-4467D2D (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File C:\lab12\collect-windows.ps1
+Process ID: 4664
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Lab 11+12 - Windows session
+Host: DESKTOP-4467D2D   Date: 2026-12-25 17:11:30   OS: Microsoft Windows 11 Enterprise Evaluation build 26300   PowerShell: 5.1.26100.9711
+
+== Get-Help .\tool.ps1 -Examples ==
+
+NAME
+    C:\lab12\tool.ps1
+    
+SYNOPSIS
+    One small admin tool: disk usage, large files, log, who is logged on, 
+    check an account, onboard a new employee.
+    
+    
+    -------------------------- EXAMPLE 1 --------------------------
+    
+    PS C:\>.\tool.ps1 -Action Check -UserName dabenova
+    
+    Shows whether the account exists, its details and its groups.
+    
+    
+    
+    
+    -------------------------- EXAMPLE 2 --------------------------
+    
+    PS C:\>.\tool.ps1 -Action NewUser -UserName dabenova
+    
+    Onboards dabenova (run in a window opened as Administrator).
+    
+    
+    
+    
+    -------------------------- EXAMPLE 3 --------------------------
+    
+    PS C:\>.\tool.ps1 -Action Largest -Path C:\Windows\System32 -Count 5
+    
+    The five largest files under System32.
+== the menu, once (the answers 5, dabenova, q are fed by a pipe) ==
+
+[exit code: 0]
+
+######## entries ########
+
+PS> .\tool.ps1 -Action Disk
+Disk usage
+
+Name UsedGB FreeGB Root
+---- ------ ------ ----
+C      27.2   35.7 C:\
+D       7.7      0 D:\
+E         0      2 E:\
+
+
+
+[exit code: 0]
+
+PS> .\tool.ps1 -Action Users
+Logged-on users
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+>tolganay              console             1  Active      none   12/23/2026 4:10 PM
+
+[exit code: 0]
+
+PS> .\tool.ps1 -Action Largest -Path C:\Windows\System32 -Count 3
+The 3 largest files under C:\Windows\System32
+
+SizeMB FullName
+------ --------
+327.75 C:\Windows\System32\Microsoft-Edge-WebView\msedge.dll
+226.71 C:\Windows\System32\MRT.exe
+ 96.21 C:\Windows\System32\SecureBootUpdates\BucketConfidenceData.cab
+
+
+
+(note: 3 item(s) could not be read and were skipped)
+[exit code: 0]
+
+PS> .\tool.ps1 -Action Log
+Last 20 System log entries
+
+TimeCreated           LevelDisplayName ProviderName                           Message
+-----------           ---------------- ------------                           -------
+12/25/2026 5:11:11 PM Information      Service Control Manager                The start type of the Background Intelligent Transfer Service service was changed from auto start to demand start.
+12/25/2026 5:08:49 PM Information      Service Control Manager                The start type of the Background Intelligent Transfer Service service was changed from demand start to auto start.
+12/25/2026 5:08:35 PM Information      Service Control Manager                The start type of the Background Intelligent Transfer Service service was changed from auto start to demand start.
+12/25/2026 5:05:25 PM Information      Service Control Manager                The start type of the IsolationSession service was changed from auto start to demand start.
+12/25/2026 5:04:55 PM Information      Microsoft-Windows-Kernel-General       The access history in hive
+                                                                              \??\C:\Users\Tolganay\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\Settings\settings.dat was cleared
+                                                                              updating 1 keys and creating 1 modified pages.
+12/25/2026 5:04:55 PM Information      Service Control Manager                The start type of the IsolationSession service was changed from demand start to auto start.
+12/25/2026 5:04:26 PM Information      Microsoft-Windows-TPM-WMI              Pre-attestation health checks confirm that the device is expected to pass attestation.
+12/25/2026 5:04:26 PM Information      Microsoft-Windows-TPM-WMI              Pre-attestation health check detailed information: {"Version":2,"HealthStatus":"Attestable","Required":[{"Field":"TpmPrese
+                                                                              nt","Value":true,"DesiredValue":true},{"Field":"TpmMeetsMinimumVersion","Value":true,"DesiredValue":true},{"Field":"TpmIsR
+                                                                              esponsive","Value":true,"DesiredValue":true},{"Field":"EkCertIsAvailable","Value":true,"DesiredValue":true},{"Field":"TcgL
+                                                                              ogFound","Value":true,"DesiredValue":true}],"Expected":[{"Field":"PcrsMatchTcgLog","Value":true,"DesiredValue":true}],"Inf
+                                                                              ormational":[{"Field":"SecureBootEnabled","ValueFromComputer":false,"ValueFromTcgLog":false,"DesiredValue":true,"TcgValueI
+                                                                              sVerifiable":true},{"Field":"VirtualSecureMemory","ValueFromComputer":false,"ValueFromTcgLog":false,"DesiredValue":true,"T
+                                                                              cgValueIsVerifiable":true},{"Field":"SecureCorePCCompliant","ValueFromComputer":false,"ValueFromTcgLog":false,"DesiredValu
+                                                                              e":true,"TcgValueIsVerifiable":true},{"Field":"MostRecentBootTcgLogFoundInFileSystem","Value":true,"DesiredValue":true},{"
+                                                                              Field":"CurrentTcgLogFoundInFileSystem","Value":true,"DesiredValue":true},{"Field":"EkCertRsa2048IsAvailable","Value":true
+                                                                              ,"DesiredValue":true},{"Field":"EkCertEccP256IsAvailable","Value":true,"DesiredValue":true},{"Field":"EkCertEccP384IsAvail
+                                                                              able","Value":true,"DesiredValue":true},{"Field":"WindowsAikCertRsa2048IsAvailable","Value":false,"DesiredValue":true},{"F
+                                                                              ield":"WindowsAikCertEccP256IsAvailable","Value":false,"DesiredValue":true},{"Field":"WindowsAikCertEccP384IsAvailable","V
+                                                                              alue":false,"DesiredValue":true}]}
+12/25/2026 5:03:42 PM Information      Microsoft-Windows-Time-Service         The time service is now synchronizing the system time with the time source time.windows.com,0x9
+                                                                              (ntp.m|0x9|0.0.0.0:123->40.81.94.65:123) with reference id 1096700200. Current local stratum number is 5.
+12/25/2026 5:03:29 PM Information      Microsoft-Windows-Time-Service         The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9
+                                                                              (ntp.m|0x9|0.0.0.0:123->40.81.94.65:123).
+12/25/2026 5:03:01 PM Information      Display                                A caller specified the SDC_FORCE_MODE_ENUMERATION flag in a call to the SetDisplayConfig() API
+12/25/2026 5:02:55 PM Information      Service Control Manager                The start type of the Background Intelligent Transfer Service service was changed from demand start to auto start.
+12/25/2026 5:02:50 PM Information      Microsoft-Windows-Power-Troubleshooter The system has returned from a low power state.
+12/25/2026 5:02:47 PM Information      e1i68x64                               Intel(R) 82574L Gigabit Network Connection
+12/25/2026 5:02:47 PM Warning          Microsoft-Windows-Time-Service         NtpClient was unable to set a manual peer to use as a time source because of DNS resolution error on
+                                                                              'time.windows.com,0x9'. NtpClient will try again in 15 minutes and double the reattempt interval thereafter. The error
+                                                                              was: No such host is known. (0x80072AF9)
+12/25/2026 5:02:46 PM Information      Microsoft-Windows-Kernel-Power         The system session has transitioned from 7 to 9.
+12/25/2026 5:02:46 PM Information      Microsoft-Windows-Kernel-Power         The system session has transitioned from 6 to 7.
+12/25/2026 5:02:45 PM Information      Microsoft-Windows-Kernel-General       The system time has changed to ?2026?-?12?-?25T12:02:45.500000000Z from ?2026?-?12?-?23T12:07:17.896513400Z.
+12/23/2026 5:07:17 PM Information      Microsoft-Windows-Kernel-Power         The system has resumed from sleep.
+12/25/2026 5:02:46 PM Information      EventLog                               The system uptime is 175963 seconds.
+
+
+
+[exit code: 0]
+
+######## bad calls ########
+
+PS> .\tool.ps1 -Action Dsk
+tool.ps1: 'Dsk' is not an entry. Use Disk, Largest, Log, Users, Check or NewUser.
+[exit code: 2]
+
+PS> .\tool.ps1 -Action Check
+tool.ps1: give a user name, for example: tool.ps1 -Action Check -UserName dabenova
+[exit code: 2]
+
+PS> .\tool.ps1 -Action Check -UserName 1x
+tool.ps1: user name must be 3-16 lowercase letters or digits, got '1x'
+[exit code: 2]
+
+PS> .\tool.ps1 -Action NewUser -UserName "Dana Abenova"
+tool.ps1: user name must be 3-16 lowercase letters or digits, got 'Dana Abenova'
+[exit code: 2]
+
+######## onboarding, in the order of the brief ########
+PS>TerminatingError(Get-LocalGroupMember): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Group staff was not found."
+
+--- state before
+-- local accounts (Get-LocalUser)
+Administrator  enabled=False
+DefaultAccount  enabled=False
+Guest  enabled=False
+Tolganay  enabled=True
+WDAGUtilityAccount  enabled=False
+-- members of staff
+(no group staff, or it cannot be read)
+-- members of Users
+NT AUTHORITY\Authenticated Users
+NT AUTHORITY\INTERACTIVE
+-- members of Administrators
+DESKTOP-4467D2D\Administrator
+DESKTOP-4467D2D\Tolganay
+
+PS> .\tool.ps1 -Action Check -UserName dabenova
+Account check: dabenova
+account 'dabenova': does not exist
+[exit code: 0]
+
+PS> .\tool.ps1 -Action NewUser -UserName dabenova
+password must be changed at first logon: yes
+Onboarded 'dabenova'
+Account check: dabenova
+account 'dabenova': exists
+User name                    dabenova
+Full Name
+Comment                      Onboarded 2026-12-25
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            12/25/2026 5:11:37 PM
+Password expires             2/5/2027 5:11:37 PM
+Password changeable          12/25/2026 5:11:37 PM
+Password required            Yes
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   Never
+
+Logon hours allowed          All
+
+Local Group Memberships      *staff                *Users
+Global Group memberships     *None
+The command completed successfully.
+
+
+groups: staff, Users
+administrator rights: no
+[exit code: 0]
+
+PS> .\tool.ps1 -Action Check -UserName dabenova
+Account check: dabenova
+account 'dabenova': exists
+User name                    dabenova
+Full Name
+Comment                      Onboarded 2026-12-25
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            12/25/2026 5:11:38 PM
+Password expires             2/5/2027 5:11:38 PM
+Password changeable          12/25/2026 5:11:38 PM
+Password required            Yes
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   Never
+
+Logon hours allowed          All
+
+Local Group Memberships      *staff                *Users
+Global Group memberships     *None
+The command completed successfully.
+
+
+groups: staff, Users
+administrator rights: no
+[exit code: 0]
+
+--- state after
+-- local accounts (Get-LocalUser)
+Administrator  enabled=False
+dabenova  enabled=True
+DefaultAccount  enabled=False
+Guest  enabled=False
+Tolganay  enabled=True
+WDAGUtilityAccount  enabled=False
+-- members of staff
+DESKTOP-4467D2D\dabenova
+-- members of Users
+DESKTOP-4467D2D\dabenova
+NT AUTHORITY\Authenticated Users
+NT AUTHORITY\INTERACTIVE
+-- members of Administrators
+DESKTOP-4467D2D\Administrator
+DESKTOP-4467D2D\Tolganay
+
+--- difference before / after: exactly the end state, nothing else
+=> dabenova  enabled=True
+=> DESKTOP-4467D2D\dabenova
+=> DESKTOP-4467D2D\dabenova
+<= (no group staff, or it cannot be read)
+
+### the second run must refuse and change nothing
+
+PS> .\tool.ps1 -Action NewUser -UserName dabenova
+tool.ps1: account 'dabenova' already exists - nothing changed.
+[exit code: 3]
+
+--- difference between the state after the first run and after the second run
+(no differences: the second run changed nothing)
+**********************
+Windows PowerShell transcript end
+End time: 20261225171139
+**********************
